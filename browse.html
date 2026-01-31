@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PrimeView | Browse</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <div class="logo">Prime<span>View</span></div>
+    </a>
+
+    <nav class="topnav">
+      <a class="navlink" href="index.html">Home</a>
+      <a class="navlink active" href="browse.html">Browse</a>
+      <a class="navlink" href="mylist.html">My List</a>
+      <a class="navlink" href="profile.html">Profile</a>
+      <a class="navlink" href="admin.html">Admin</a>
+      <a class="navlink" href="login.html" id="loginLink">Login</a>
+      <a class="navlink hidden" href="#" id="logoutLink">Logout</a>
+    </nav>
+
+    <div class="right-actions">
+      <div class="searchwrap">
+        <input id="searchInput" class="search" type="text" placeholder="Search title, genre, tags..." />
+        <button id="clearBtn" class="btn ghost" type="button">Clear</button>
+      </div>
+      <button class="btn ghost" id="themeBtn" type="button">Theme</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge">Featured</div>
+      <h1 id="heroTitle">Loading...</h1>
+      <p id="heroDesc">Please wait.</p>
+      <div class="hero-actions">
+        <button id="playBtn" class="btn primary" type="button">Play</button>
+        <button id="detailsBtn" class="btn" type="button">More Info</button>
+        <button id="addHeroBtn" class="btn ghost" type="button">+ My List</button>
+      </div>
+      <div class="meta" id="heroMeta"></div>
+    </div>
+    <div class="hero-fade"></div>
+  </section>
+
+  <main class="container">
+    <div class="filterbar">
+      <div class="chips" id="genreChips"></div>
+      <div class="profilebox" id="profileBox"></div>
+    </div>
+
+    <div class="section-head">
+      <h2 id="sectionTitle">Trending</h2>
+      <p id="sectionHint" class="muted">Browse and click a card for details.</p>
+    </div>
+
+    <div id="grid" class="grid"></div>
+
+    <footer class="footer">
+      <div>PrimeView • Browse</div>
+      <div class="muted">Search + Filter + Details Modal + My List</div>
+    </footer>
+  </main>
+
+  <!-- Details Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Close" type="button">✕</button>
+
+      <div class="modal-cover">
+        <div class="modal-cover-fade"></div>
+        <div class="modal-cover-content">
+          <h3 id="modalTitle">Title</h3>
+          <div class="modal-meta" id="modalMeta">Meta</div>
+          <p id="modalDesc">Description</p>
+          <div class="modal-actions">
+            <button id="modalPlay" class="btn primary" type="button">Play</button>
+            <button id="modalListBtn" class="btn ghost" type="button">+ My List</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="chips" id="modalChips"></div>
+
+        <div class="info-row">
+          <div>
+            <div class="label">Cast</div>
+            <div class="value" id="modalCast">—</div>
+          </div>
+          <div>
+            <div class="label">Audio</div>
+            <div class="value">English (Demo)</div>
+          </div>
+          <div>
+            <div class="label">Subtitles</div>
+            <div class="value">English (Demo)</div>
+          </div>
+        </div>
+
+        <div class="note muted">
+          Demo only (no real streaming). “Play” shows a message.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PrimeView | Profile</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <div class="logo">Prime<span>View</span></div>
+    </a>
+
+    <nav class="topnav">
+      <a class="navlink" href="index.html">Home</a>
+      <a class="navlink" href="browse.html">Browse</a>
+      <a class="navlink" href="mylist.html">My List</a>
+      <a class="navlink active" href="profile.html">Profile</a>
+      <a class="navlink" href="admin.html">Admin</a>
+      <a class="navlink" href="login.html" id="loginLink">Login</a>
+      <a class="navlink hidden" href="#" id="logoutLink">Logout</a>
+    </nav>
+
+    <div class="right-actions">
+      <button class="btn ghost" id="themeBtn" type="button">Theme</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card big">
+      <div class="card-body">
+        <div class="title-lg">User Profile</div>
+        <p class="muted">Shows current logged-in user data (localStorage).</p>
+
+        <div class="profile-grid">
+          <div>
+            <div class="label">Name</div>
+            <div class="value" id="pName">—</div>
+          </div>
+          <div>
+            <div class="label">Email</div>
+            <div class="value" id="pEmail">—</div>
+          </div>
+          <div>
+            <div class="label">Role</div>
+            <div class="value" id="pRole">—</div>
+          </div>
+          <div>
+            <div class="label">Joined</div>
+            <div class="value" id="pJoined">—</div>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+        <a class="btn" href="browse.html">Go to Browse</a>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div>PrimeView • Profile</div>
+      <div class="muted">Demo profile information</div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

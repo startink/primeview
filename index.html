@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PrimeView | Home</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <div class="logo">Prime<span>View</span></div>
+    </a>
+
+    <nav class="topnav">
+      <a class="navlink active" href="index.html">Home</a>
+      <a class="navlink" href="browse.html">Browse</a>
+      <a class="navlink" href="mylist.html">My List</a>
+      <a class="navlink" href="profile.html">Profile</a>
+      <a class="navlink" href="admin.html">Admin</a>
+      <a class="navlink" href="login.html" id="loginLink">Login</a>
+      <a class="navlink hidden" href="#" id="logoutLink">Logout</a>
+    </nav>
+
+    <div class="right-actions">
+      <button class="btn ghost" id="themeBtn" type="button">Theme</button>
+    </div>
+  </header>
+
+  <section class="hero hero-big">
+    <div class="hero-content">
+      <div class="badge">Semester Project</div>
+      <h1>PrimeView Online Streaming Platform</h1>
+      <p>
+        A complete front-end streaming platform demo: login, browse, search, filter, details,
+        My List, profile, and admin management (add/edit/delete). Data is stored using localStorage.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn primary" href="browse.html">Start Browsing</a>
+        <a class="btn" href="login.html" id="homeLoginBtn">Login</a>
+      </div>
+
+      <div class="meta">
+        <span>Search</span>
+        <span>Genres</span>
+        <span>Details</span>
+        <span>My List</span>
+        <span>Admin CRUD</span>
+      </div>
+    </div>
+    <div class="hero-fade"></div>
+  </section>
+
+  <main class="container">
+    <div class="grid-2">
+      <div class="card big">
+        <div class="card-body">
+          <div class="title-lg">Main Features</div>
+          <ul class="list">
+            <li>Multi-page: Home, Browse, My List, Profile, Admin, Login</li>
+            <li>Search + filter by genre + open details modal</li>
+            <li>My List feature (Add/Remove, persistent)</li>
+            <li>Admin can Add / Edit / Delete movies</li>
+            <li>Theme toggle (saved)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card big">
+        <div class="card-body">
+          <div class="title-lg">How it stores data</div>
+          <p class="muted">
+            Movies database and My List are stored in <b>localStorage</b>.
+            Admin changes remain even after refresh.
+          </p>
+          <div style="height:10px"></div>
+          <a class="btn primary" href="admin.html">Open Admin</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div>PrimeView • Streaming Platform UI Demo</div>
+      <div class="muted">HTML • CSS • JavaScript • localStorage</div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

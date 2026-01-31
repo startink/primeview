@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PrimeView | Login</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <div class="logo">Prime<span>View</span></div>
+    </a>
+
+    <nav class="topnav">
+      <a class="navlink" href="index.html">Home</a>
+      <a class="navlink" href="browse.html">Browse</a>
+      <a class="navlink" href="mylist.html">My List</a>
+      <a class="navlink" href="profile.html">Profile</a>
+      <a class="navlink" href="admin.html">Admin</a>
+      <a class="navlink active" href="login.html">Login</a>
+      <a class="navlink hidden" href="#" id="logoutLink">Logout</a>
+    </nav>
+
+    <div class="right-actions">
+      <button class="btn ghost" id="themeBtn" type="button">Theme</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="authwrap">
+      <div class="authcard">
+        <div class="title-lg">Sign in</div>
+        <p class="muted">Demo login (stored in localStorage). Works offline.</p>
+
+        <form id="loginForm" class="form">
+          <label class="field">
+            <span>Email</span>
+            <input id="email" type="email" placeholder="you@example.com" required />
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input id="password" type="password" placeholder="min 4 characters" minlength="4" required />
+          </label>
+
+          <label class="field">
+            <span>Role</span>
+            <select id="role">
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
+
+          <button class="btn primary full" type="submit">Login</button>
+          <button class="btn ghost full" type="button" id="demoBtn">Use Demo Account</button>
+
+          <div class="muted smalltxt">
+            After login go to <a href="browse.html">Browse</a>. Admin role unlocks full admin access.
+          </div>
+        </form>
+      </div>
+
+      <div class="authside">
+        <div class="card big">
+          <div class="card-body">
+            <div class="title-lg">Demo accounts</div>
+            <ul class="list">
+              <li>User: demo@primeview.com / demo1234</li>
+              <li>Admin: admin@primeview.com / admin1234</li>
+            </ul>
+            <p class="muted">Note: This is not a real backend authentication system.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div>PrimeView • Login</div>
+      <div class="muted">localStorage authentication</div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

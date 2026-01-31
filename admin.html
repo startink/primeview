@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PrimeView | Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <div class="logo">Prime<span>View</span></div>
+    </a>
+
+    <nav class="topnav">
+      <a class="navlink" href="index.html">Home</a>
+      <a class="navlink" href="browse.html">Browse</a>
+      <a class="navlink" href="mylist.html">My List</a>
+      <a class="navlink" href="profile.html">Profile</a>
+      <a class="navlink active" href="admin.html">Admin</a>
+      <a class="navlink" href="login.html" id="loginLink">Login</a>
+      <a class="navlink hidden" href="#" id="logoutLink">Logout</a>
+    </nav>
+
+    <div class="right-actions">
+      <button class="btn ghost" id="themeBtn" type="button">Theme</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-head">
+      <h2>Admin Panel</h2>
+      <p class="muted">Add / Edit / Delete titles (stored in localStorage).</p>
+    </div>
+
+    <div id="adminGuard" class="card big">
+      <div class="card-body">
+        <div class="title-lg">Access restricted</div>
+        <p class="muted">
+          You must login as <b>Admin</b> to use this page.
+          Go to <a href="login.html">Login</a> and select role = admin.
+        </p>
+      </div>
+    </div>
+
+    <div id="adminArea" class="hidden">
+      <div class="grid-2">
+        <div class="authcard">
+          <div class="title-lg" id="adminFormTitle">Add New Title</div>
+          <form id="adminForm" class="form">
+            <label class="field">
+              <span>Title</span>
+              <input id="mTitle" required />
+            </label>
+
+            <label class="field">
+              <span>Type</span>
+              <select id="mType">
+                <option>Movie</option>
+                <option>Series</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Genre</span>
+              <select id="mGenre">
+                <option>Action</option>
+                <option>Drama</option>
+                <option>Comedy</option>
+                <option>Animation</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Year</span>
+              <input id="mYear" type="number" min="1900" max="2100" required />
+            </label>
+
+            <label class="field">
+              <span>Duration (minutes or min/ep)</span>
+              <input id="mMins" type="number" min="1" required />
+            </label>
+
+            <label class="field">
+              <span>Rating (0 - 10)</span>
+              <input id="mRating" type="number" min="0" max="10" step="0.1" required />
+            </label>
+
+            <label class="field">
+              <span>Cast (comma separated)</span>
+              <input id="mCast" placeholder="Actor 1, Actor 2, Actor 3" required />
+            </label>
+
+            <label class="field">
+              <span>Tags (comma separated)</span>
+              <input id="mTags" placeholder="Fast, Thriller, Night" required />
+            </label>
+
+            <label class="field">
+              <span>Description</span>
+              <textarea id="mDesc" rows="4" required></textarea>
+            </label>
+
+            <input type="hidden" id="editId" />
+
+            <button class="btn primary full" type="submit" id="saveBtn">Save</button>
+            <button class="btn ghost full hidden" type="button" id="cancelEditBtn">Cancel Edit</button>
+          </form>
+        </div>
+
+        <div class="card big">
+          <div class="card-body">
+            <div class="title-lg">Admin Tips</div>
+            <ul class="list">
+              <li>Add new titles with the form.</li>
+              <li>Edit any title from the table.</li>
+              <li>Delete removes title from database and My List.</li>
+              <li>All data persists in localStorage.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:14px"></div>
+
+      <div class="card big">
+        <div class="card-body">
+          <div class="title-lg">Titles Database</div>
+          <div class="table-wrap">
+            <table class="table" id="adminTable">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Type</th>
+                  <th>Genre</th>
+                  <th>Year</th>
+                  <th>Rating</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div>PrimeView • Admin</div>
+      <div class="muted">CRUD operations (Create, Read, Update, Delete)</div>
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
